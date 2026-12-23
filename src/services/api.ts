@@ -5,10 +5,21 @@ let accessTokenMemory: string | null = null;
 let csrfTokenMemory: string | null = null;
 let onUnauthorizedCallback: (() => void) | null = null;
 
+const CSRF_STORAGE_KEY = 'sw_csrf_token';
+
 export function setAuthTokens(accessToken: string | null, csrfToken?: string | null) {
   accessTokenMemory = accessToken;
   if (csrfToken !== undefined) {
     csrfTokenMemory = csrfToken;
+    try {
+      if (csrfToken) {
+        localStorage.setItem(CSRF_STORAGE_KEY, csrfToken);
+      } else {
+        localStorage.removeItem(CSRF_STORAGE_KEY);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
   }
 }
 
@@ -27,7 +38,11 @@ function readCookie(name: string): string | null {
 }
 
 export function getCsrfToken(): string | null {
-  return readCookie('sw_csrf') || csrfTokenMemory;
+  try {
+    return readCookie('sw_csrf') || csrfTokenMemory || localStorage.getItem(CSRF_STORAGE_KEY);
+  } catch {
+    return readCookie('sw_csrf') || csrfTokenMemory;
+  }
 }
 
 export const api = axios.create({
