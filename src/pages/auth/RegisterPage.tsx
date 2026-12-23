@@ -50,16 +50,13 @@ export function RegisterPage() {
   const onSubmit = async (values: RegisterForm) => {
     setSubmitting(true);
     try {
-      const res = await registerUser(
+      await registerUser(
         values.fullName,
         values.email,
         values.password,
         values.confirmPassword
       );
       toast.success('Account created! Your private workspace is ready.');
-      if (res.verificationTokenPreview) {
-        toast.info(`Dev verify link token: ${res.verificationTokenPreview}`, { duration: 8000 });
-      }
       navigate('/dashboard');
     } catch (err) {
       toast.error(getApiErrorMessage(err, 'Registration failed'));
