@@ -26,6 +26,8 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
+let inflightBootstrap: Promise<{ accessToken: string; csrfToken: string }> | null = null;
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [settings, setSettings] = useState<UserSettings | null>(null);
@@ -52,22 +54,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [setTheme]);
 
   useEffect(() => {
-    let mounted = true;
+    let active = true;
     async function bootstrapSession() {
       try {
-        const refreshed = await authService.refresh();
-        if (!mounted) return;
+        if (!inflightBootstrap) {
+          inflightBootstrap = authService.refresh().finally(() => {
+            setTimeout(() => {
+              inflightBootstrap = null;
+            }, 500);
+          });
+        }
+        const refreshed = await inflightBootstrap;
+        if (!active) return;
         setAuthTokens(refreshed.accessToken, refreshed.csrfToken);
         await refreshProfile();
       } catch {
-        if (mounted) clearSession();
+        if (active) clearSession();
       } finally {
-        if (mounted) setIsLoading(false);
+        if (active) setIsLoading(false);
       }
     }
     void bootstrapSession();
     return () => {
-      mounted = false;
+      active = false;
     };
   }, [clearSession, refreshProfile]);
 

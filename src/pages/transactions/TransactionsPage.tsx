@@ -171,8 +171,8 @@ export function TransactionsPage() {
 
       {/* Filter Bar */}
       <Card>
-        <CardContent className="p-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
-          <div className="relative lg:col-span-2">
+        <CardContent className="p-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="relative sm:col-span-2 lg:col-span-3">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Search description, category, notes..."
@@ -185,66 +185,72 @@ export function TransactionsPage() {
             />
           </div>
 
-          <Select
-            value={typeFilter}
-            onValueChange={(v) => {
-              setTypeFilter(v);
-              setPage(1);
-            }}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder="All Types" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Types</SelectItem>
-              <SelectItem value="expense">Expenses</SelectItem>
-              <SelectItem value="income">Income</SelectItem>
-            </SelectContent>
-          </Select>
+          <div className="lg:col-span-2">
+            <Select
+              value={typeFilter}
+              onValueChange={(v) => {
+                setTypeFilter(v);
+                setPage(1);
+              }}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="All Types" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Types</SelectItem>
+                <SelectItem value="expense">Expenses</SelectItem>
+                <SelectItem value="income">Income</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
 
-          <Select
-            value={categoryFilter}
-            onValueChange={(v) => {
-              setCategoryFilter(v);
-              setPage(1);
-            }}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder="All Categories" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Categories</SelectItem>
-              {Array.from(new Set(categories.map((c) => c.name))).map((name) => (
-                <SelectItem key={name} value={name}>
-                  {name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          <Select
-            value={paymentFilter}
-            onValueChange={(v) => {
-              setPaymentFilter(v);
-              setPage(1);
-            }}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder="Payment Method" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Methods</SelectItem>
-              {['UPI', 'Cash', 'Debit Card', 'Credit Card', 'Net Banking', 'Bank Transfer', 'Wallet', 'Auto Debit', 'Other'].map(
-                (pm) => (
-                  <SelectItem key={pm} value={pm}>
-                    {pm}
+          <div className="lg:col-span-2">
+            <Select
+              value={categoryFilter}
+              onValueChange={(v) => {
+                setCategoryFilter(v);
+                setPage(1);
+              }}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="All Categories" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Categories</SelectItem>
+                {Array.from(new Set(categories.map((c) => c.name))).map((name) => (
+                  <SelectItem key={name} value={name}>
+                    {name}
                   </SelectItem>
-                )
-              )}
-            </SelectContent>
-          </Select>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
 
-          <div className="flex gap-2">
+          <div className="lg:col-span-2">
+            <Select
+              value={paymentFilter}
+              onValueChange={(v) => {
+                setPaymentFilter(v);
+                setPage(1);
+              }}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Payment Method" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Methods</SelectItem>
+                {['UPI', 'Cash', 'Debit Card', 'Credit Card', 'Net Banking', 'Bank Transfer', 'Wallet', 'Auto Debit', 'Other'].map(
+                  (pm) => (
+                    <SelectItem key={pm} value={pm}>
+                      {pm}
+                    </SelectItem>
+                  )
+                )}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="flex gap-2 sm:col-span-2 lg:col-span-3 min-w-0">
             <Input
               type="date"
               value={startDate}
@@ -252,6 +258,7 @@ export function TransactionsPage() {
                 setStartDate(e.target.value);
                 setPage(1);
               }}
+              className="min-w-0 flex-1"
               title="From date"
             />
             <Input
@@ -261,6 +268,7 @@ export function TransactionsPage() {
                 setEndDate(e.target.value);
                 setPage(1);
               }}
+              className="min-w-0 flex-1"
               title="To date"
             />
           </div>
