@@ -73,7 +73,12 @@ export function RegisterPage() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div className="space-y-1.5">
           <Label htmlFor="fullName">Full Name</Label>
-          <Input id="fullName" placeholder="Aarav Sharma" {...register('fullName')} />
+          <Input
+            id="fullName"
+            autoComplete="name"
+            placeholder="Aarav Sharma"
+            {...register('fullName')}
+          />
           {errors.fullName ? (
             <p className="text-xs text-destructive">{errors.fullName.message}</p>
           ) : null}
@@ -81,7 +86,13 @@ export function RegisterPage() {
 
         <div className="space-y-1.5">
           <Label htmlFor="email">Email Address</Label>
-          <Input id="email" type="email" placeholder="aarav@example.com" {...register('email')} />
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            placeholder="aarav@example.com"
+            {...register('email')}
+          />
           {errors.email ? (
             <p className="text-xs text-destructive">{errors.email.message}</p>
           ) : null}
@@ -89,7 +100,13 @@ export function RegisterPage() {
 
         <div className="space-y-1.5">
           <Label htmlFor="password">Password</Label>
-          <Input id="password" type="password" placeholder="Min 8 chars, upper, lower, number" {...register('password')} />
+          <Input
+            id="password"
+            type="password"
+            autoComplete="new-password"
+            placeholder="Min 8 chars, upper, lower, number"
+            {...register('password')}
+          />
           {errors.password ? (
             <p className="text-xs text-destructive">{errors.password.message}</p>
           ) : null}
@@ -97,7 +114,13 @@ export function RegisterPage() {
 
         <div className="space-y-1.5">
           <Label htmlFor="confirmPassword">Confirm Password</Label>
-          <Input id="confirmPassword" type="password" placeholder="Repeat password" {...register('confirmPassword')} />
+          <Input
+            id="confirmPassword"
+            type="password"
+            autoComplete="new-password"
+            placeholder="Repeat password"
+            {...register('confirmPassword')}
+          />
           {errors.confirmPassword ? (
             <p className="text-xs text-destructive">{errors.confirmPassword.message}</p>
           ) : null}

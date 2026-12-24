@@ -134,6 +134,9 @@ api.interceptors.response.use(
 
 export function getApiErrorMessage(err: unknown, fallback = 'Something went wrong'): string {
   if (axios.isAxiosError(err)) {
+    if (!err.response && err.code === 'ERR_NETWORK') {
+      return 'Cannot reach SpendWise backend API. Ensure the backend server is running.';
+    }
     const data = err.response?.data as {
       error?: { message?: string; details?: Record<string, string[]> };
       message?: string;

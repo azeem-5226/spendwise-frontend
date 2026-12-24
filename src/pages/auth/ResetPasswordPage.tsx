@@ -66,14 +66,19 @@ export function ResetPasswordPage() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div className="space-y-1.5">
           <Label htmlFor="password">New Password</Label>
-          <Input id="password" type="password" {...register('password')} />
+          <Input id="password" type="password" autoComplete="new-password" {...register('password')} />
           {errors.password ? (
             <p className="text-xs text-destructive">{errors.password.message}</p>
           ) : null}
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="confirmPassword">Confirm New Password</Label>
-          <Input id="confirmPassword" type="password" {...register('confirmPassword')} />
+          <Input
+            id="confirmPassword"
+            type="password"
+            autoComplete="new-password"
+            {...register('confirmPassword')}
+          />
           {errors.confirmPassword ? (
             <p className="text-xs text-destructive">{errors.confirmPassword.message}</p>
           ) : null}
